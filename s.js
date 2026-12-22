@@ -34,6 +34,7 @@ if(lb){
     st.querySelector('video')?.pause();
     if(m.dataset.k==='v'){el=document.createElement('video');Object.assign(el,{controls:true,playsInline:true,autoplay:true,loop:false,poster:$('img',m).src,src:m.dataset.src})}
     else{el=new Image();el.alt=$('img',m).alt;el.src=m.dataset.src}
+    if(m.dataset.sub){const t=document.createElement('track');Object.assign(t,{kind:'subtitles',srclang:'en',label:'English',default:true,src:m.dataset.sub});el.append(t);t.track.mode='showing'}
     el.width=m.dataset.w;el.height=m.dataset.h;st.replaceChildren(el);cap.textContent=$('b',f).textContent;
     if(m.dataset.k==='v')el.play().catch(()=>{});
   };
