@@ -46,3 +46,6 @@ if(lb){
   st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(i+(d<0?1:-1))});
   lb.addEventListener('close',()=>{st.querySelector('video')?.pause();st.replaceChildren();document.documentElement.style.overflow='';all[i].focus({preventScroll:false});if(was)hv.play()});
 }
+
+// кнопка «Смотреть мультик»
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>all.find(m=>m.dataset.src.endsWith('/'+b.dataset.open+'.mp4'))?.click());
