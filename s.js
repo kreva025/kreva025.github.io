@@ -38,9 +38,11 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!calm){
 const lb=$('.lb');
 if(lb){
   const st=$('.st',lb),cap=$('.cap',lb);let i=0,was=false,fw=false,by=null;
+  // без сброса источника закрытый ролик качается дальше и тормозит следующий
+  const kill=()=>{const v=st.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}};
   const show=n=>{
     i=(n+all.length)%all.length;const m=all[i],f=m.parentElement;let el;
-    st.querySelector('video')?.pause();
+    kill();
     if(m.dataset.k==='v'){el=document.createElement('video');Object.assign(el,{controls:true,playsInline:true,autoplay:true,loop:false,poster:$('img',m).src,src:m.dataset.src})}
     else{el=new Image();el.alt=$('img',m).alt;el.src=m.dataset.src}
     if(m.dataset.sub){const t=document.createElement('track');Object.assign(t,{kind:'subtitles',srclang:'en',label:'English',default:true,src:m.dataset.sub});el.append(t);t.track.mode='showing'}
@@ -54,7 +56,7 @@ if(lb){
   lb.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
   let x0=null;st.addEventListener('touchstart',e=>{x0=e.target.tagName==='VIDEO'?null:e.touches[0].clientX},{passive:true});
   st.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)show(i+(d<0?1:-1))});
-  lb.addEventListener('close',()=>{st.querySelector('video')?.pause();st.replaceChildren();document.documentElement.style.overflow='';(by||all[i]).focus({preventScroll:false});by=null;if(was)hv.play();if(fw)fv.play()});
+  lb.addEventListener('close',()=>{kill();st.replaceChildren();document.documentElement.style.overflow='';(by||all[i]).focus({preventScroll:false});by=null;if(was)hv.play();if(fw)fv.play()});
 }
 
 // кнопка «Смотреть мультик»
