@@ -80,7 +80,7 @@ main>.film.film.film{padding-block:80px}
 .ep.vt .wrap{grid-template-columns:minmax(0,560px) 340px;gap:64px;justify-content:space-between}.vt .ept p{font-size:18px}.vt figcaption{display:none}.ept small a{color:inherit;text-decoration-color:var(--hot);text-underline-offset:3px}.ept small a:hover{color:var(--hot)}
 .fs .w{order:-1}.fs figcaption{display:none}
 .ep.po .wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px)}.po figcaption{display:none}
-.ser+.ser{margin-top:48px}.ser figcaption{display:none}.ser p{margin-top:12px;font-size:15px}.ser p b{font-size:17px}.ser p span{color:var(--mut);margin-left:8px}
+.ser+.ser{margin-top:48px}.ser figcaption{display:none}.ser p{margin-top:12px;font-size:15px}.ser p b{font-size:17px;margin-right:8px}.ser p span{color:var(--mut)}
 .bs{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}.ht .bs .btn{margin-top:0}
 .gh{background:none;box-shadow:inset 0 0 0 2px var(--line);color:inherit}
 html{scroll-behavior:smooth}section[id]{scroll-margin-top:24px}
