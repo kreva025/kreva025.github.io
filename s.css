@@ -78,6 +78,7 @@ main>.film.film.film{padding-block:80px}
 .ft .g{margin-top:40px;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ft .g .m{aspect-ratio:1}.ft .g img{height:100%;object-fit:cover}
 .ep.fs .wrap{grid-template-columns:300px minmax(0,560px);gap:64px;justify-content:start}.fs .ept p{font-size:18px}
 .ep.vt .wrap{grid-template-columns:minmax(0,560px) 340px;gap:64px;justify-content:space-between}.vt .ept p{font-size:18px}.vt figcaption{display:none}.ept small a{color:inherit;text-decoration-color:var(--hot);text-underline-offset:3px}.ept small a:hover{color:var(--hot)}
+.yt .ept p{font-size:18px}.yt figcaption{display:none}
 .fs .w{order:-1}.fs figcaption{display:none}
 .ep.po .wrap{grid-template-columns:minmax(0,1fr) minmax(0,520px)}.po figcaption{display:none}
 .ser+.ser{margin-top:48px}.ser figcaption{display:none}.ser p{margin-top:12px;font-size:15px}.ser p b{font-size:17px;margin-right:8px}.ser p span{color:var(--mut)}
