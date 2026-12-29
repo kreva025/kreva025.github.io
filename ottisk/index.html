@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Оттиск</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#e3e8eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1a26" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Оттиск">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preload" href="fonts/golos-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-today" viewBox="0 0 24 24"><rect x="5.5" y="3.5" width="13" height="17" rx="1.5"/><path d="M5.5 14.5c3-2.500 4.500-2.500 6.500-.5s4 2 6.500-.5"/></symbol>
+  <symbol id="i-album" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="7" height="10" rx="1"/><rect x="13.500" y="3.500" width="7" height="10" rx="1"/><path d="M3.500 17.500h17M3.500 20.500h11"/></symbol>
+  <symbol id="i-habit" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+</svg>
+
+<main>
+  <section id="today" aria-labelledby="rel">
+    <div id="top"></div>
+    <button id="print" class="print" type="button">
+      <canvas id="base" width="640" height="960"></canvas>
+      <canvas id="wet" width="640" height="960" hidden></canvas>
+      <span class="oops">Гравюра не загрузилась. Печати всё равно сохраняются.</span>
+    </button>
+    <div class="info">
+      <h1 id="rel">Сегодня</h1>
+      <p id="date"></p>
+      <p id="caption"></p>
+      <ul id="week" class="week" aria-label="Последние семь дней"></ul>
+      <button id="back" class="link" type="button" hidden>Вернуться к сегодня</button>
+    </div>
+    <div class="work">
+      <p id="warn" class="warn" hidden>Записи не сохраняются: в браузере нет места или включён режим инкогнито.</p>
+      <div id="mode" class="mode" role="group" aria-label="Сколько сил">
+        <button type="button" data-low="0">Обычный день</button>
+        <button type="button" data-low="1">Мало сил</button>
+      </div>
+      <ul id="list" class="list"></ul>
+      <button id="feed" class="btn quiet wide" type="button">Тянет в TikTok</button>
+    </div>
+  </section>
+
+  <section id="album" aria-labelledby="a-h" hidden>
+    <h1 id="a-h">Альбом</h1>
+    <p id="a-empty">Здесь будут листы за каждый день, когда сделано хотя бы одно дело. Пропущенный день ничего не портит: гравюра просто дождётся тебя.</p>
+    <div id="a-sum" hidden>
+      <p id="a-days"></p>
+      <dl id="a-counts" class="counts"></dl>
+    </div>
+    <div id="sheets"></div>
+  </section>
+
+  <section id="habit" aria-labelledby="h-h" hidden>
+    <h1 id="h-h">Дела</h1>
+    <p>Выключи лишнее, переименуй или поменяй время. Слоёв в гравюре всегда шесть, сколько бы дел ни было.</p>
+    <ul id="habits" class="habits"></ul>
+    <p id="undo" role="status"></p>
+    <button id="add" class="btn quiet" type="button">Добавить своё дело</button>
+    <h2>Перенести на другое устройство</h2>
+    <p>Записи хранятся только здесь, в этом браузере. Ссылка переносит их целиком: с телефона на компьютер или обратно.</p>
+    <button id="m-copy" class="btn quiet" type="button">Скопировать ссылку</button>
+    <form id="m-form">
+      <label for="m-in">Ссылка с другого устройства</label>
+      <div class="pair"><input id="m-in" type="text" autocomplete="off" spellcheck="false" placeholder="Вставь сюда"><button class="btn" type="submit">Перенести</button></div>
+    </form>
+    <p id="m-say" role="status"></p>
+  </section>
+</main>
+
+<button id="mini" class="mini" type="button" hidden><span id="mini-t"></span><span id="mini-n"></span><span class="go">Открыть</span></button>
+
+<nav aria-label="Разделы">
+  <button type="button" data-tab="today"><svg class="ic" aria-hidden="true"><use href="#i-today"/></svg>Сегодня</button>
+  <button type="button" data-tab="album"><svg class="ic" aria-hidden="true"><use href="#i-album"/></svg>Альбом</button>
+  <button type="button" data-tab="habit"><svg class="ic" aria-hidden="true"><use href="#i-habit"/></svg>Дела</button>
+</nav>
+
+<dialog id="timer" class="sheet" aria-labelledby="t-title">
+  <div class="in">
+    <p id="t-lead" class="lead" hidden></p>
+    <button id="t-fold" class="fold" type="button" aria-label="Свернуть таймер"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+    <h2 id="t-title" tabindex="-1" autofocus></h2>
+    <p id="t-text"></p>
+    <div id="t-words"></div>
+    <p id="t-clock" class="clock" role="timer">0:00</p>
+    <div class="bar"><div id="t-bar"></div></div>
+    <div class="acts">
+      <button id="t-done" class="btn" type="button">Готово, ставлю печать</button>
+      <button id="t-pause" class="btn quiet" type="button">Пауза</button>
+      <button id="t-other" class="btn quiet" type="button" hidden>Другое</button>
+      <button id="t-stop" class="btn quiet" type="button">Остановить</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="big" class="big" aria-labelledby="b-title">
+  <div class="in">
+    <canvas id="b-canvas" width="640" height="960"></canvas>
+    <div>
+      <h2 id="b-title"></h2>
+      <p id="b-day"></p>
+      <p id="b-text"></p>
+      <button id="b-close" class="btn quiet" type="button">Закрыть</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="confirm" class="sheet" aria-labelledby="c-h">
+  <div class="in">
+    <h2 id="c-h">Заменить записи на этом устройстве?</h2>
+    <p id="c-text"></p>
+    <div class="acts"><button id="c-yes" class="btn" type="button">Заменить</button><button id="c-all" class="btn quiet" type="button">Заменить</button><button id="c-no" class="btn quiet" type="button">Отмена</button></div>
+  </div>
+</dialog>
+
+<p id="live" class="sr" role="status"></p>
+</body>
+</html>
